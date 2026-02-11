@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zynk - Rede Social</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ========== SIDEBAR ESQUERDA ========== -->
+        <aside class="sidebar-left">
+            <div class="logo">
+                <h1>Zynk</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" onclick="showPage('feed')">
+                    <span class="icon">🏠</span>
+                    <span>Feed</span>
+                </button>
+                <button class="nav-item" onclick="showPage('explore')">
+                    <span class="icon">🔍</span>
+                    <span>Explorar</span>
+                </button>
+                <button class="nav-item" onclick="showPage('notifications')">
+                    <span class="icon">🔔</span>
+                    <span>Notificações</span>
+                </button>
+                <button class="nav-item" onclick="showPage('messages')">
+                    <span class="icon">💬</span>
+                    <span>Mensagens</span>
+                </button>
+                <button class="nav-item" onclick="showPage('profile')">
+                    <span class="icon">👤</span>
+                    <span>Perfil</span>
+                </button>
+            </nav>
+            <button class="btn-create" onclick="openCreatePostModal()">Criar Post</button>
+        </aside>
+
+        <!-- ========== FEED PRINCIPAL ========== -->
+        <main class="feed">
+            <!-- Feed Page -->
+            <div id="feed-page" class="page-content">
+                <div class="feed-header">
+                    <h2>Feed</h2>
+                    <input type="text" placeholder="Buscar..." class="search-input">
+                </div>
+
+                <div class="post-create">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="Seu avatar" class="avatar">
+                    <div class="post-input-area">
+                        <textarea id="postContent" placeholder="O que está acontecendo?!" class="post-textarea"></textarea>
+                        <div class="post-actions-bar">
+                            <button class="btn-post" onclick="createPost()">Postar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="postsContainer" class="posts-container">
+                    <!-- Posts serão adicionados aqui -->
+                </div>
+            </div>
+
+            <!-- Explore Page -->
+            <div id="explore-page" class="page-content" style="display: none;">
+                <div class="feed-header">
+                    <h2>Explorar</h2>
+                    <input type="text" placeholder="Buscar..." class="search-input">
+                </div>
+                <div id="exploreContainer" style="padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;">
+                    <!-- Posts de exploração serão adicionados aqui -->
+                </div>
+            </div>
+
+            <!-- Notifications Page -->
+            <div id="notifications-page" class="page-content" style="display: none;">
+                <div class="feed-header">
+                    <h2>Notificações</h2>
+                </div>
+                <div style="padding: 24px;">
+                    <div class="tabs">
+                        <button class="tab active" onclick="filterNotifications('all')">Todas</button>
+                        <button class="tab" onclick="filterNotifications('unread')">Não lidas</button>
+                    </div>
+                    <div id="notificationsContainer">
+                        <!-- Notificações serão adicionadas aqui -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Page -->
+            <div id="messages-page" class="page-content" style="display: none;">
+                <div class="feed-header">
+                    <h2>Mensagens</h2>
+                </div>
+                <div style="padding: 24px; text-align: center; color: var(--muted);">
+                    <p>Nenhuma mensagem ainda. Comece uma conversa! 💬</p>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile-page" class="page-content" style="display: none;">
+                <div class="profile-header">
+                    <div class="profile-banner"></div>
+                    <div class="profile-info">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user" alt="Seu perfil" class="profile-avatar">
+                        <button class="btn-create" style="margin-left: auto;">Editar Perfil</button>
+                    </div>
+                    <h2>Seu Nome</h2>
+                    <p style="color: var(--muted);">@seuusuario</p>
+                    <p style="margin: 12px 0;">Bio do seu perfil vai aqui 💙</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value">245</div>
+                            <div class="stat-label">Posts</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1.234</div>
+                            <div class="stat-label">Seguindo</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">5.678</div>
+                            <div class="stat-label">Seguidores</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 24px;">
+                    <div class="tabs">
+                        <button class="tab active">Posts</button>
+                        <button class="tab">Mídia</button>
+                        <button class="tab">Curtidas</button>
+                    </div>
+                    <div id="profilePostsContainer">
+                        <!-- Posts do perfil serão adicionados aqui -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ========== SIDEBAR DIREITA ========== -->
+        <aside class="sidebar-right">
+            <div class="trends">
+                <h3>O que está acontecendo</h3>
+                <div class="trend-item">
+                    <div class="trend-label">Tendência em Brasil</div>
+                    <div class="trend-title">Tecnologia</div>
+                    <div class="trend-count">125K posts</div>
+                </div>
+                <div class="trend-item">
+                    <div class="trend-label">Tendência em Brasil</div>
+                    <div class="trend-title">Design</div>
+                    <div class="trend-count">98K posts</div>
+                </div>
+                <div class="trend-item">
+                    <div class="trend-label">Tendência em Brasil</div>
+                    <div class="trend-title">Web3</div>
+                    <div class="trend-count">76K posts</div>
+                </div>
+                <div class="trend-item">
+                    <div class="trend-label">Tendência em Brasil</div>
+                    <div class="trend-title">Startup</div>
+                    <div class="trend-count">54K posts</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal Criar Post -->
+    <div id="createPostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Criar Post</h2>
+                <button class="close-btn" onclick="closeCreatePostModal()">&times;</button>
+            </div>
+            <textarea id="modalPostContent" placeholder="O que está acontecendo?!" class="post-textarea" style="margin-bottom: 16px;"></textarea>
+            <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                <button class="btn-post" style="background-color: var(--border); color: var(--foreground);" onclick="closeCreatePostModal()">Cancelar</button>
+                <button class="btn-post" onclick="createPostFromModal()">Postar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
